@@ -11,3 +11,5 @@
 .phpunit.result.cache
 Thumbs.db
 .DS_Store
+# Copii de siguranta ale bazei de date
+/var/backups/
