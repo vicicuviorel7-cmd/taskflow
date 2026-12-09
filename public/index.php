@@ -4,6 +4,8 @@ declare(strict_types=1);
 use TaskFlow\Core\Router;
 use TaskFlow\Http\Request;
 use TaskFlow\Http\Response;
+use TaskFlow\Security\SecurityGate;
+use TaskFlow\Middleware\SecurityHeaders;
 
 ini_set('display_errors', '0');
 ini_set('display_startup_errors', '0');
@@ -18,9 +20,18 @@ try {
 
     $request = Request::capture();
 
-    $response = $router->dispatch($request);
+    $security = new SecurityGate();
+    $headers = new SecurityHeaders();
 
-    $response->send();
+    $blocked = $security->check($request);
+
+    if ($blocked instanceof Response) {
+        $response = $blocked;
+    } else {
+        $response = $router->dispatch($request);
+    }
+
+    $headers->apply($response)->send();
 
 } catch (Throwable $exception) {
     error_log($exception->__toString());
@@ -31,7 +42,7 @@ try {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport"
-                  content="width=device-width, initial-scale=1">
+                content="width=device-width, initial-scale=1">
             <title>TaskFlow - Eroare</title>
             <style>
                 body {
@@ -44,11 +55,11 @@ try {
                     font-family: Arial, sans-serif;
                 }
                 .card {
-                    padding: 40px;
-                    max-width: 500px;
+                    padding: 35px;
                     background: #1e293b;
-                    border-radius: 16px;
+                    border-radius: 15px;
                     text-align: center;
+                    max-width: 500px;
                 }
                 h1 { color: #fca5a5; }
                 a { color: #a5b4fc; }
@@ -57,8 +68,8 @@ try {
         <body>
             <div class="card">
                 <h1>TaskFlow</h1>
-                <h2>Eroare interna - HTTP 500</h2>
-                <p>A aparut o problema la procesarea cererii.</p>
+                <h2>500 - Eroare interna</h2>
+                <p>Verificati jurnalul de erori PHP.</p>
                 <a href="/">Inapoi la Dashboard</a>
             </div>
         </body>

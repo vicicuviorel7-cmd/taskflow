@@ -1,41 +1,146 @@
 <?php
 declare(strict_types=1);
 
+use TaskFlow\Http\Request;
+use TaskFlow\Http\Response;
+
+use TaskFlow\Middleware\AuthMiddleware;
+
+use TaskFlow\Controller\AuthController;
 use TaskFlow\Controller\DashboardController;
 use TaskFlow\Controller\ProjectController;
 use TaskFlow\Controller\TaskController;
 use TaskFlow\Controller\TeamController;
 use TaskFlow\Controller\TimeEntryController;
 
-$router->get('/', [DashboardController::class, 'index']);
-$router->get('/dashboard', [DashboardController::class, 'index']);
+$middleware = new AuthMiddleware();
 
-$router->get('/projects', [ProjectController::class, 'index']);
-$router->get('/projects/{id}', [ProjectController::class, 'show']);
+$protected = static function (
+    string $controller,
+    string $action
+) use ($middleware): Closure {
+    return static function (
+        Request $request,
+        array $params
+    ) use ($middleware, $controller, $action): Response {
+        return $middleware->handle(
+            $request,
+            $params,
+            static function (
+                Request $request,
+                array $params
+            ) use ($controller, $action): Response {
+                $instance = new $controller();
 
-$router->get('/tasks', [TaskController::class, 'index']);
-$router->get('/tasks/{id}', [TaskController::class, 'show']);
+                return $instance->$action($request, $params);
+            }
+        );
+    };
+};
 
-$router->get('/kanban', [TaskController::class, 'kanban']);
+// Rute publice pentru autentificare.
+$router->get('/login', [
+    AuthController::class,
+    'showLogin'
+]);
 
-$router->get('/teams', [TeamController::class, 'index']);
-$router->get('/teams/{id}', [TeamController::class, 'show']);
+$router->post('/login', [
+    AuthController::class,
+    'login'
+]);
 
-$router->get('/time', [TimeEntryController::class, 'index']);
+// Deconectare protejata.
+$router->post('/logout', $protected(
+    AuthController::class,
+    'logout'
+));
 
-$router->get('/api/dashboard', [DashboardController::class, 'api']);
-$router->get('/api/statistics', [DashboardController::class, 'statistics']);
-$router->get('/api/kanban', [DashboardController::class, 'kanban']);
+// Pagini HTML protejate.
+$router->get('/', $protected(
+    DashboardController::class, 'index'
+));
 
-$router->get('/api/projects', [ProjectController::class, 'api']);
-$router->get('/api/projects/{id}', [ProjectController::class, 'apiShow']);
+$router->get('/dashboard', $protected(
+    DashboardController::class, 'index'
+));
 
-$router->get('/api/tasks', [TaskController::class, 'api']);
-$router->get('/api/tasks/{id}', [TaskController::class, 'apiShow']);
+$router->get('/projects', $protected(
+    ProjectController::class, 'index'
+));
 
-$router->get('/api/teams', [TeamController::class, 'api']);
-$router->get('/api/teams/{id}', [TeamController::class, 'apiShow']);
+$router->get('/projects/{id}', $protected(
+    ProjectController::class, 'show'
+));
 
-$router->get('/api/time', [TimeEntryController::class, 'api']);
-$router->get('/api/time/statistics', [TimeEntryController::class, 'statistics']);
-$router->get('/api/time/details', [TimeEntryController::class, 'details']);
+$router->get('/tasks', $protected(
+    TaskController::class, 'index'
+));
+
+$router->get('/tasks/{id}', $protected(
+    TaskController::class, 'show'
+));
+
+$router->get('/kanban', $protected(
+    TaskController::class, 'kanban'
+));
+
+$router->get('/teams', $protected(
+    TeamController::class, 'index'
+));
+
+$router->get('/teams/{id}', $protected(
+    TeamController::class, 'show'
+));
+
+$router->get('/time', $protected(
+    TimeEntryController::class, 'index'
+));
+
+// API protejate.
+$router->get('/api/dashboard', $protected(
+    DashboardController::class, 'api'
+));
+
+$router->get('/api/statistics', $protected(
+    DashboardController::class, 'statistics'
+));
+
+$router->get('/api/kanban', $protected(
+    DashboardController::class, 'kanban'
+));
+
+$router->get('/api/projects', $protected(
+    ProjectController::class, 'api'
+));
+
+$router->get('/api/projects/{id}', $protected(
+    ProjectController::class, 'apiShow'
+));
+
+$router->get('/api/tasks', $protected(
+    TaskController::class, 'api'
+));
+
+$router->get('/api/tasks/{id}', $protected(
+    TaskController::class, 'apiShow'
+));
+
+$router->get('/api/teams', $protected(
+    TeamController::class, 'api'
+));
+
+$router->get('/api/teams/{id}', $protected(
+    TeamController::class, 'apiShow'
+));
+
+$router->get('/api/time', $protected(
+    TimeEntryController::class, 'api'
+));
+
+$router->get('/api/time/statistics', $protected(
+    TimeEntryController::class, 'statistics'
+));
+
+$router->get('/api/time/details', $protected(
+    TimeEntryController::class, 'details'
+));
