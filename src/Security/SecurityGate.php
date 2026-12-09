@@ -24,6 +24,26 @@ final class SecurityGate
         $this->audit = $audit ?? new AuthAudit();
     }
 
+    private function deny(
+        bool $api,
+        int $userId
+    ): Response {
+        try {
+            $this->audit->record('access_denied', $userId);
+        } catch (Throwable $exception) {
+            error_log($exception->getMessage());
+        }
+
+        return $api
+            ? Response::json([
+                'error' => 'Acces interzis.'
+            ], 403)
+            : Response::html(
+                '<h1>403 - Acces interzis</h1>',
+                403
+            );
+    }
+
     public function check(Request $request): ?Response
     {
         $path = $request->getPath();
@@ -32,10 +52,10 @@ final class SecurityGate
             return null;
         }
 
-        $isApi = str_starts_with($path, '/api/');
+        $api = str_starts_with($path, '/api/');
 
         if (!$this->auth->check()) {
-            return $isApi
+            return $api
                 ? Response::json([
                     'error' => 'Autentificare necesara.'
                 ], 401)
@@ -45,17 +65,57 @@ final class SecurityGate
         $userId = $this->auth->id();
 
         if ($userId === null) {
-            return $isApi
+            return $api
                 ? Response::json([
                     'error' => 'Autentificare necesara.'
                 ], 401)
                 : Response::redirect('/login');
         }
 
+        // Administratorul poate accesa toate modulele.
         if ($this->auth->isAdmin()) {
             return null;
         }
 
+        // Editare si actualizare proiect:
+        // proprietarul sau administratorul.
+        if (preg_match(
+            '#^/projects/([1-9][0-9]*)/(edit|update)$#D',
+            $path,
+            $matches
+        )) {
+            $projectId = filter_var(
+                $matches[1],
+                FILTER_VALIDATE_INT
+            );
+
+            if (
+                $projectId !== false
+                && $this->policy->canManageProject(
+                    $userId,
+                    $projectId
+                )
+            ) {
+                return null;
+            }
+
+            return $this->deny($api, $userId);
+        }
+
+        // Crearea si stergerea proiectelor
+        // sunt rezervate administratorilor.
+        if (
+            $path === '/projects/create'
+            || $path === '/projects/store'
+            || preg_match(
+                '#^/projects/[1-9][0-9]*/delete$#D',
+                $path
+            )
+        ) {
+            return $this->deny($api, $userId);
+        }
+
+        // Detalii proiect.
         if (preg_match(
             '#^/(?:api/)?projects/([1-9][0-9]*)$#D',
             $path,
@@ -77,6 +137,7 @@ final class SecurityGate
             }
         }
 
+        // Detalii sarcina.
         if (preg_match(
             '#^/(?:api/)?tasks/([1-9][0-9]*)$#D',
             $path,
@@ -98,22 +159,8 @@ final class SecurityGate
             }
         }
 
-        try {
-            $this->audit->record(
-                'access_denied',
-                $userId
-            );
-        } catch (Throwable $exception) {
-            error_log($exception->getMessage());
-        }
-
-        return $isApi
-            ? Response::json([
-                'error' => 'Acces interzis.'
-            ], 403)
-            : Response::html(
-                '<h1>403 - Acces interzis</h1>',
-                403
-            );
+        // Restul listelor si statisticilor
+        // raman rezervate administratorilor.
+        return $this->deny($api, $userId);
     }
 }

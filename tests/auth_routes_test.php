@@ -59,7 +59,7 @@ Session::remove('login_attempts');
 echo "TASKFLOW - AUTH ROUTES TESTS" . PHP_EOL;
 
 check('Rute inregistrate', fn(): bool =>
-    count($router->getRoutes()) === 25
+    count($router->getRoutes()) === 30
 );
 
 check('Login GET', fn(): bool =>
