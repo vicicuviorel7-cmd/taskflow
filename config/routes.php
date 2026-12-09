@@ -138,6 +138,17 @@ $router->get('/time', $protected(
     TimeEntryController::class, 'index'
 ));
 
+// Commit 14 - Pontaj CRUD.
+$router->get('/time/new', $protected(
+    \TaskFlow\Controller\TimeEntryManagementController::class,
+    'create'
+));
+
+$router->post('/time/save', $protected(
+    \TaskFlow\Controller\TimeEntryManagementController::class,
+    'store'
+));
+
 // API Dashboard.
 $router->get('/api/dashboard', $protected(
     DashboardController::class, 'api'
@@ -189,4 +200,26 @@ $router->get('/api/time/statistics', $protected(
 
 $router->get('/api/time/details', $protected(
     TimeEntryController::class, 'details'
+));
+
+// Commit 14 - Lista pontajelor.
+$router->get('/time/entries', $protected(
+    \TaskFlow\Controller\TimeEntryListController::class,
+    'index'
+));
+
+// Commit 15 - Management dependente.
+$router->get('/dependencies', $protected(
+    \TaskFlow\Controller\TaskDependencyManagementController::class,
+    'index'
+));
+
+$router->post('/dependencies/add', $protected(
+    \TaskFlow\Controller\TaskDependencyManagementController::class,
+    'store'
+));
+
+$router->post('/dependencies/remove', $protected(
+    \TaskFlow\Controller\TaskDependencyManagementController::class,
+    'destroy'
 ));
