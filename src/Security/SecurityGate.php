@@ -7,6 +7,8 @@ use Throwable;
 use TaskFlow\Http\Request;
 use TaskFlow\Http\Response;
 use TaskFlow\Service\AuthService;
+use TaskFlow\Repository\TaskRepository;
+use TaskFlow\Entity\Task;
 
 final class SecurityGate
 {
@@ -47,12 +49,13 @@ final class SecurityGate
     public function check(Request $request): ?Response
     {
         $path = $request->getPath();
+        $api = str_starts_with($path, '/api/');
 
+        // Login si logout sunt gestionate
+        // de sistemul de autentificare existent.
         if (in_array($path, ['/login', '/logout'], true)) {
             return null;
         }
-
-        $api = str_starts_with($path, '/api/');
 
         if (!$this->auth->check()) {
             return $api
@@ -72,13 +75,65 @@ final class SecurityGate
                 : Response::redirect('/login');
         }
 
-        // Administratorul poate accesa toate modulele.
+        // Administratorul are acces la modulele MVC.
         if ($this->auth->isAdmin()) {
             return null;
         }
 
-        // Editare si actualizare proiect:
-        // proprietarul sau administratorul.
+        // Crearea sarcinilor este rezervata
+        // administratorilor in aceasta etapa.
+        if (
+            $path === '/tasks/create'
+            || $path === '/tasks/store'
+        ) {
+            return $this->deny($api, $userId);
+        }
+
+        // Editarea, actualizarea si stergerea
+        // necesita drept de administrare
+        // asupra proiectului sarcinii.
+        if (preg_match(
+            '#^/tasks/([1-9][0-9]*)/(edit|update|delete)$#D',
+            $path,
+            $matches
+        )) {
+            $taskId = filter_var(
+                $matches[1],
+                FILTER_VALIDATE_INT
+            );
+
+            if ($taskId !== false) {
+                $tasks = new TaskRepository();
+                $task = $tasks->findById($taskId);
+
+                if (
+                    $task instanceof Task
+                    && $this->policy->canManageProject(
+                        $userId,
+                        $task->getProjectId()
+                    )
+                ) {
+                    return null;
+                }
+            }
+
+            return $this->deny($api, $userId);
+        }
+
+        // Crearea proiectelor ramane
+        // rezervata administratorului.
+        if (
+            $path === '/projects/create'
+            || $path === '/projects/store'
+            || preg_match(
+                '#^/projects/[1-9][0-9]*/delete$#D',
+                $path
+            )
+        ) {
+            return $this->deny($api, $userId);
+        }
+
+        // Proprietarul poate modifica proiectul.
         if (preg_match(
             '#^/projects/([1-9][0-9]*)/(edit|update)$#D',
             $path,
@@ -102,20 +157,7 @@ final class SecurityGate
             return $this->deny($api, $userId);
         }
 
-        // Crearea si stergerea proiectelor
-        // sunt rezervate administratorilor.
-        if (
-            $path === '/projects/create'
-            || $path === '/projects/store'
-            || preg_match(
-                '#^/projects/[1-9][0-9]*/delete$#D',
-                $path
-            )
-        ) {
-            return $this->deny($api, $userId);
-        }
-
-        // Detalii proiect.
+        // Acces la detaliile unui proiect.
         if (preg_match(
             '#^/(?:api/)?projects/([1-9][0-9]*)$#D',
             $path,
@@ -137,7 +179,7 @@ final class SecurityGate
             }
         }
 
-        // Detalii sarcina.
+        // Acces la detaliile unei sarcini.
         if (preg_match(
             '#^/(?:api/)?tasks/([1-9][0-9]*)$#D',
             $path,
@@ -159,7 +201,7 @@ final class SecurityGate
             }
         }
 
-        // Restul listelor si statisticilor
+        // Listele generale si statisticile
         // raman rezervate administratorilor.
         return $this->deny($api, $userId);
     }

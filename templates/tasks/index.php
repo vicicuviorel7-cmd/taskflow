@@ -74,4 +74,5 @@
     </div>
 <?php endif; ?>
 
+<?php require __DIR__ . '/_crud_list.php'; ?>
 <?php require dirname(__DIR__) . '/layout/footer.php'; ?>

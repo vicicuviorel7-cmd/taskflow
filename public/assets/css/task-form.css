@@ -1,0 +1,137 @@
+.tf-task-wrap {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.tf-task-form {
+    padding: 30px;
+}
+
+.tf-task-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.tf-task-heading h2 {
+    margin: 14px 0 7px;
+    font-size: 28px;
+}
+
+.tf-task-back {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 15px;
+    white-space: nowrap;
+}
+
+.tf-task-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tf-task-full {
+    grid-column: 1 / -1;
+}
+
+.tf-task-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tf-task-field input,
+.tf-task-field select,
+.tf-task-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 13px 14px;
+    border-radius: 9px;
+    font: inherit;
+    outline: none;
+}
+
+.tf-task-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.tf-task-field input:focus,
+.tf-task-field select:focus,
+.tf-task-field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+.tf-task-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.tf-task-cancel {
+    padding: 11px 15px;
+    color: var(--muted);
+}
+
+.tf-task-error {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ef4444;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 9px;
+}
+
+.tf-task-danger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-top: 1px solid var(--border);
+    margin-top: 35px;
+    padding-top: 25px;
+}
+
+.tf-task-danger p {
+    margin: 8px 0 0;
+}
+
+.tf-task-delete {
+    background: #dc2626;
+}
+
+.tf-task-delete:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 650px) {
+    .tf-task-form {
+        padding: 18px;
+    }
+
+    .tf-task-heading,
+    .tf-task-danger {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tf-task-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-task-actions {
+        flex-wrap: wrap;
+    }
+}

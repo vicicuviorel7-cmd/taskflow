@@ -10,6 +10,7 @@ use TaskFlow\Controller\DashboardController;
 use TaskFlow\Controller\ProjectController;
 use TaskFlow\Controller\ProjectManagementController;
 use TaskFlow\Controller\TaskController;
+use TaskFlow\Controller\TaskManagementController;
 use TaskFlow\Controller\TeamController;
 use TaskFlow\Controller\TimeEntryController;
 
@@ -38,7 +39,7 @@ $protected = static function (
     };
 };
 
-// Autentificare si deconectare.
+// Autentificare.
 $router->get('/login', [
     AuthController::class, 'showLogin'
 ]);
@@ -60,13 +61,11 @@ $router->get('/dashboard', $protected(
     DashboardController::class, 'index'
 ));
 
-// Lista proiectelor.
+// Proiecte - CRUD.
 $router->get('/projects', $protected(
     ProjectController::class, 'index'
 ));
 
-// CRUD - rutele specifice sunt inainte
-// de /projects/{id}.
 $router->get('/projects/create', $protected(
     ProjectManagementController::class, 'create'
 ));
@@ -87,20 +86,40 @@ $router->post('/projects/{id}/delete', $protected(
     ProjectManagementController::class, 'destroy'
 ));
 
-// Detalii proiect.
 $router->get('/projects/{id}', $protected(
     ProjectController::class, 'show'
 ));
 
-// Sarcini.
+// Sarcini - CRUD.
 $router->get('/tasks', $protected(
     TaskController::class, 'index'
+));
+
+$router->get('/tasks/create', $protected(
+    TaskManagementController::class, 'create'
+));
+
+$router->post('/tasks/store', $protected(
+    TaskManagementController::class, 'store'
+));
+
+$router->get('/tasks/{id}/edit', $protected(
+    TaskManagementController::class, 'edit'
+));
+
+$router->post('/tasks/{id}/update', $protected(
+    TaskManagementController::class, 'update'
+));
+
+$router->post('/tasks/{id}/delete', $protected(
+    TaskManagementController::class, 'destroy'
 ));
 
 $router->get('/tasks/{id}', $protected(
     TaskController::class, 'show'
 ));
 
+// Kanban.
 $router->get('/kanban', $protected(
     TaskController::class, 'kanban'
 ));
@@ -119,7 +138,7 @@ $router->get('/time', $protected(
     TimeEntryController::class, 'index'
 ));
 
-// API - Dashboard.
+// API Dashboard.
 $router->get('/api/dashboard', $protected(
     DashboardController::class, 'api'
 ));
@@ -132,7 +151,7 @@ $router->get('/api/kanban', $protected(
     DashboardController::class, 'kanban'
 ));
 
-// API - Proiecte.
+// API proiecte.
 $router->get('/api/projects', $protected(
     ProjectController::class, 'api'
 ));
@@ -141,7 +160,7 @@ $router->get('/api/projects/{id}', $protected(
     ProjectController::class, 'apiShow'
 ));
 
-// API - Sarcini.
+// API sarcini.
 $router->get('/api/tasks', $protected(
     TaskController::class, 'api'
 ));
@@ -150,7 +169,7 @@ $router->get('/api/tasks/{id}', $protected(
     TaskController::class, 'apiShow'
 ));
 
-// API - Echipe.
+// API echipe.
 $router->get('/api/teams', $protected(
     TeamController::class, 'api'
 ));
@@ -159,7 +178,7 @@ $router->get('/api/teams/{id}', $protected(
     TeamController::class, 'apiShow'
 ));
 
-// API - Pontaj.
+// API pontaj.
 $router->get('/api/time', $protected(
     TimeEntryController::class, 'api'
 ));

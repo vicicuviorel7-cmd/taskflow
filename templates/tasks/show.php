@@ -47,4 +47,5 @@
 
 <a class="btn" href="/tasks">Inapoi la sarcini</a>
 
+<?php require __DIR__ . '/_crud_details.php'; ?>
 <?php require dirname(__DIR__) . '/layout/footer.php'; ?>
