@@ -1,0 +1,67 @@
+.tf-reports-shortcut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 24px 0;
+    padding: 25px;
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 15px;
+    background: var(--surface, #ffffff);
+    color: var(--text, #0f172a);
+    box-sizing: border-box;
+}
+
+.tf-reports-shortcut h2 {
+    margin: 10px 0;
+    font-size: 23px;
+}
+
+.tf-reports-shortcut p {
+    margin: 0;
+    max-width: 560px;
+    line-height: 1.6;
+    color: var(--muted, #64748b);
+}
+
+.tf-reports-shortcut-label {
+    color: #818cf8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.tf-reports-shortcut-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .2s ease;
+}
+
+.tf-reports-shortcut-button:hover {
+    background: #4338ca;
+    color: #ffffff;
+}
+
+@media (max-width: 650px) {
+    .tf-reports-shortcut {
+        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tf-reports-shortcut-button {
+        width: 100%;
+        white-space: normal;
+        box-sizing: border-box;
+    }
+}

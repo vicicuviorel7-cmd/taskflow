@@ -50,7 +50,8 @@ $menu = [
                 <?= $e($label) ?>
             </a>
         <?php endforeach; ?>
-    </nav>
+    <?php require __DIR__ . '/_reports_nav.php'; ?>
+</nav>
 
     <form action="/logout" method="post"
           style="margin-top:30px">

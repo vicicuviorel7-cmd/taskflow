@@ -83,7 +83,7 @@ try {
     verifyDependency(
         '41 rute',
         fn(): bool =>
-            count($router->getRoutes()) === 41
+            count($router->getRoutes()) === 42
     );
 
     verifyDependency(

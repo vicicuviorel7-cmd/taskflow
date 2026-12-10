@@ -85,7 +85,7 @@ $gate = new SecurityGate();
 echo "TASKFLOW - PROJECT CRUD ROUTES TESTS" . PHP_EOL;
 
 testCrud('30 rute inregistrate', fn(): bool =>
-    count($router->getRoutes()) === 41
+    count($router->getRoutes()) === 42
 );
 
 testCrud('Fisier formular existent', fn(): bool =>

@@ -85,7 +85,7 @@ echo "TASKFLOW - COMMIT 14 MYSQL INTEGRATION" . PHP_EOL;
 
 testTimeIntegration(
     '37 rute inregistrate',
-    fn(): bool => count($router->getRoutes()) === 41
+    fn(): bool => count($router->getRoutes()) === 42
 );
 
 testTimeIntegration(

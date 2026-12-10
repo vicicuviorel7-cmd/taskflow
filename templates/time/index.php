@@ -93,4 +93,6 @@
     </div>
 <?php endif; ?>
 
+<?php require __DIR__ . '/_toolbar.php'; ?>
+<?php require __DIR__ . '/_reports_shortcut.php'; ?>
 <?php require dirname(__DIR__) . '/layout/footer.php'; ?>

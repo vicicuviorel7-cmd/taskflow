@@ -223,3 +223,9 @@ $router->post('/dependencies/remove', $protected(
     \TaskFlow\Controller\TaskDependencyManagementController::class,
     'destroy'
 ));
+
+// Commit 16 - Rapoarte.
+$router->get('/reports', $protected(
+    \TaskFlow\Controller\ReportController::class,
+    'index'
+));
