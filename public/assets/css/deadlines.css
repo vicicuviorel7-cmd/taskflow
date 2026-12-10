@@ -1,0 +1,152 @@
+.tf-deadlines {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    color: var(--text, #0f172a);
+}
+
+.tf-deadlines-heading {
+    margin-bottom: 24px;
+}
+
+.tf-deadlines-eyebrow {
+    color: #818cf8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tf-deadlines-heading h2 {
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+.tf-deadlines-heading p {
+    color: var(--muted, #64748b);
+    line-height: 1.6;
+}
+
+.tf-deadlines-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.tf-deadlines-stat,
+.tf-deadlines-list {
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 14px;
+}
+
+.tf-deadlines-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 23px;
+}
+
+.tf-deadlines-stat span {
+    font-size: 14px;
+    color: var(--muted, #64748b);
+}
+
+.tf-deadlines-stat strong {
+    font-size: 32px;
+    color: var(--text, #0f172a);
+}
+
+.tf-deadlines-list {
+    padding: 25px;
+}
+
+.tf-deadlines-list h3 {
+    margin: 0 0 20px;
+    font-size: 19px;
+}
+
+.tf-deadline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 0;
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.tf-deadline-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tf-deadline-info a {
+    color: var(--text, #0f172a);
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.tf-deadline-info a:hover {
+    color: #818cf8;
+}
+
+.tf-deadline-info span {
+    color: var(--muted, #64748b);
+    font-size: 13px;
+}
+
+.tf-deadline-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.tf-status-overdue {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.tf-status-today {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.tf-status-soon {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.tf-status-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tf-deadlines-empty {
+    color: var(--muted, #64748b);
+}
+
+@media (max-width: 650px) {
+    .tf-deadlines-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-deadlines-list {
+        padding: 18px;
+    }
+
+    .tf-deadline-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 11px;
+    }
+}

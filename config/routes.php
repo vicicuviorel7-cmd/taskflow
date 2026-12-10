@@ -229,3 +229,9 @@ $router->get('/reports', $protected(
     \TaskFlow\Controller\ReportController::class,
     'index'
 ));
+
+// Commit 17 - Monitorizarea termenelor.
+$router->get('/deadlines', $protected(
+    \TaskFlow\Controller\DeadlineController::class,
+    'index'
+));

@@ -1,0 +1,74 @@
+.tf-deadline-legend {
+    margin: 0 0 24px;
+    padding: 22px;
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 14px;
+    background: var(--surface, #ffffff);
+    color: var(--text, #0f172a);
+}
+
+.tf-deadline-legend h3 {
+    margin: 0 0 20px;
+    font-size: 17px;
+}
+
+.tf-deadline-legend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.tf-deadline-legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.tf-deadline-legend-item strong {
+    display: block;
+    font-size: 14px;
+}
+
+.tf-deadline-legend-item p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted, #64748b);
+}
+
+.tf-deadline-dot {
+    display: inline-block;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    margin-top: 4px;
+    border-radius: 50%;
+}
+
+.tf-dot-overdue {
+    background: #dc2626;
+}
+
+.tf-dot-today {
+    background: #d97706;
+}
+
+.tf-dot-soon {
+    background: #2563eb;
+}
+
+.tf-dot-done {
+    background: #16a34a;
+}
+
+@media (max-width: 850px) {
+    .tf-deadline-legend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .tf-deadline-legend-grid {
+        grid-template-columns: 1fr;
+    }
+}
