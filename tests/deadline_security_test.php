@@ -90,9 +90,9 @@ try {
     $gate = new SecurityGate();
 
     deadlineSecurityCheck(
-        '43 rute active',
+        '44 rute active',
         fn(): bool =>
-            count($router->getRoutes()) === 43
+            count($router->getRoutes()) === 44
     );
 
     deadlineSecurityCheck(

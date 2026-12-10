@@ -1,0 +1,48 @@
+.tf-audit-notice {
+    margin: 0 0 24px;
+    padding: 18px 22px;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.tf-audit-notice strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 15px;
+}
+
+.tf-audit-notice p {
+    margin: 0 0 8px;
+    line-height: 1.6;
+}
+
+.tf-audit-notice small {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.tf-audit-notice-ok {
+    background: #ecfdf5;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.tf-audit-notice-warning {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+@media (prefers-color-scheme: dark) {
+    .tf-audit-notice-ok {
+        background: #052e25;
+        border-color: #047857;
+        color: #a7f3d0;
+    }
+
+    .tf-audit-notice-warning {
+        background: #422006;
+        border-color: #b45309;
+        color: #fde68a;
+    }
+}

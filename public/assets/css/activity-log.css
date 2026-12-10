@@ -1,0 +1,122 @@
+.tf-audit-panel {
+    max-width: 1180px;
+    margin: 0 auto;
+    color: var(--text, #0f172a);
+}
+
+.tf-audit-heading {
+    margin-bottom: 24px;
+}
+
+.tf-audit-eyebrow {
+    color: #818cf8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.tf-audit-heading h2 {
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+.tf-audit-heading p {
+    margin: 0;
+    color: var(--muted, #64748b);
+    line-height: 1.6;
+}
+
+.tf-audit-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.tf-audit-stat {
+    padding: 24px;
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 14px;
+    background: var(--surface, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tf-audit-stat span {
+    color: var(--muted, #64748b);
+    font-size: 14px;
+}
+
+.tf-audit-stat strong {
+    font-size: 30px;
+}
+
+.tf-audit-list {
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 14px;
+    padding: 24px;
+    background: var(--surface, #ffffff);
+}
+
+.tf-audit-list h3 {
+    margin: 0 0 20px;
+}
+
+.tf-audit-event {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.tf-audit-event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tf-audit-event-info strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.tf-audit-event-info span,
+.tf-audit-event-info small {
+    color: var(--muted, #64748b);
+    font-size: 12px;
+}
+
+.tf-audit-status {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tf-audit-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tf-audit-failure {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.tf-audit-empty {
+    color: var(--muted, #64748b);
+}
+
+@media (max-width: 650px) {
+    .tf-audit-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-audit-list {
+        padding: 18px;
+    }
+}

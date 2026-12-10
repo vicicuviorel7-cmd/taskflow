@@ -51,6 +51,7 @@ $menu = [
             </a>
         <?php endforeach; ?>
     <?php require __DIR__ . '/_reports_nav.php'; ?>
+<?php require dirname(__DIR__) . '/activity/_menu_link.php'; ?>
 </nav>
 
     <form action="/logout" method="post"
@@ -81,4 +82,3 @@ $menu = [
             Dark Mode
         </button>
     </header>
-'@ | Set-Content templates/layout/header.php -Encoding ascii

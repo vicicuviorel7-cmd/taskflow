@@ -98,9 +98,9 @@ try {
     $gate = new SecurityGate();
 
     verifyDeadlineIntegration(
-        '43 rute inregistrate',
+        '44 rute inregistrate',
         fn(): bool =>
-            count($router->getRoutes()) === 43
+            count($router->getRoutes()) === 44
     );
 
     verifyDeadlineIntegration(

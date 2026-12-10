@@ -235,3 +235,9 @@ $router->get('/deadlines', $protected(
     \TaskFlow\Controller\DeadlineController::class,
     'index'
 ));
+
+// Commit 18 - Jurnal de activitate.
+$router->get('/activity', $protected(
+    \TaskFlow\Controller\ActivityController::class,
+    'index'
+));

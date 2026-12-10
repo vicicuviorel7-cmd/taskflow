@@ -1,0 +1,26 @@
+.tf-activity-menu-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    border-radius: 9px;
+    color: var(--text, inherit);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.tf-activity-menu-link:hover,
+.tf-activity-menu-link:focus-visible {
+    background: rgba(99, 102, 241, 0.12);
+    color: #818cf8;
+}
+
+@media (max-width: 650px) {
+    .tf-activity-menu-link {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
